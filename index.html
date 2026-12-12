@@ -11,10 +11,12 @@
 @media(max-width:900px){main{padding:15px}.star-filters{grid-template-columns:repeat(3,minmax(0,1fr))}.layout{grid-template-columns:1fr 1fr}.bottle-grid{grid-template-columns:1fr}.bottle{min-height:33px}.chart-panel{position:sticky;top:8px}}
 @media(max-width:650px){main{padding:12px}header{align-items:start}.count-badge{font-size:11px;padding:5px 8px}.panel{padding:12px}.filter-top{grid-template-columns:1fr 1fr;gap:9px}.filter-top .field:first-child{grid-column:1/-1}.star-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.layout{grid-template-columns:1fr;gap:10px;margin-top:10px}.chart-panel{position:static}.bottle-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bottle{min-height:41px}.detail-content{grid-template-columns:1fr}.detail-panel{margin-top:10px}.axis-label{font-size:16px}}
 @media(max-width:350px){.bottle-grid{grid-template-columns:1fr}.star-button{font-size:22px}.detail-name{font-size:16px}}
-</style>
+
++[hidden]{display:none!important}.entry-screen{min-height:100vh;display:grid;place-items:center;padding:20px}.entry-card{width:100%;max-width:420px}.entry-card h1{font-size:23px;margin-bottom:12px}.entry-card input{width:100%;padding:12px;margin:8px 0 14px;border:1px solid var(--border);border-radius:7px}.entry-card button{padding:10px 20px}.personal-ratings{margin-top:14px}.score-list{display:grid;gap:10px;margin-top:12px}.score-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.score-row select{padding:8px;border:1px solid var(--border);border-radius:7px;min-width:110px}.score-row label{font-weight:650}.save-note{font-size:13px;color:var(--muted)}
++.birth-fields{display:flex;gap:10px;border:0;padding:0;margin:14px 0}.birth-fields label{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}.birth-fields select,.score-row input{font:inherit;padding:10px;border:1px solid var(--border);border-radius:7px;width:100%;min-width:0}.score-row input{width:110px;margin:0}.birth-fields legend{margin-bottom:8px}</style>
 </head>
 <body>
-<main>
+<section class="entry-screen" id="entry-screen" role="dialog" aria-modal="true" aria-labelledby="entry-heading"><form class="panel entry-card" id="entry-form"><h1 id="entry-heading">生年月日を入力</h1><p>生年月日を確認して比較画面を開きます。</p><fieldset class="birth-fields"><legend>生年月日</legend><label>年<select id="birth-year" required aria-describedby="entry-error"></select></label><label>月<select id="birth-month" required aria-describedby="entry-error"></select></label><label>日<select id="birth-day" required aria-describedby="entry-error"></select></label></fieldset><p id="entry-error" class="error" role="alert" hidden>生年月日が一致しません。</p><button class="small-btn" type="submit">比較画面を開く</button><p class="save-note">選んだ生年月日でプロフィールを切り替えます。外部への送信はありません。</p></form></section><noscript>このサイトを利用するにはJavaScriptを有効にしてください。</noscript><main id="comparison-app" hidden>
 <header><div><div class="kicker">FLAVOR PROFILE / 5 AXES</div><h1>ウイスキー比較</h1><p>銘柄を選んで、風味・ボディ・飲み方を比較</p></div><span class="count-badge" id="total-count"></span></header>
 <section class="panel" aria-labelledby="filter-heading">
 <div class="section-head"><h2 id="filter-heading">フィルター</h2><div class="actions"><button type="button" id="reset" class="small-btn">初期状態に戻す</button></div></div>
@@ -42,7 +44,7 @@
 </section>
 </div>
 <section class="panel detail-panel" id="detail" aria-label="選択銘柄の詳細" hidden></section>
-<p class="footnote">評価は依頼者提供の比較用の主観的スコアであり、客観的な品質順位ではありません。銘柄名・度数は提供データのまま掲載しています。具体的な製品・エディションは未特定のため、同じブランドでも製品によって度数・風味が異なる場合があります（特にブルックラディ、ジャックダニエル等）。Medicinal系は「強め」「ややあり」、非Medicinalは「なし」「控えめ」として分類。説明は指定された評価から作成した解釈であり、公式テイスティングノートではありません。</p>
+<section class="panel personal-ratings" aria-labelledby="personal-heading"><h2 id="personal-heading">自分の点数</h2><p id="profile-label" class="save-note"></p><button id="switch-profile" class="small-btn" type="button">プロフィールを切り替える</button><p class="save-note">各銘柄を0〜100点の整数で評価できます。点数は誕生日ごとに分けて、このブラウザーに保存されます。空欄にすると未評価に戻ります。別の端末との同期はありません。ブラウザーのデータを削除すると消えます。</p><div id="score-list" class="score-list"></div><p id="score-status" class="save-note" role="status" aria-live="polite"></p></section><p class="footnote">評価は依頼者提供の比較用の主観的スコアであり、客観的な品質順位ではありません。銘柄名・度数は提供データのまま掲載しています。具体的な製品・エディションは未特定のため、同じブランドでも製品によって度数・風味が異なる場合があります（特にブルックラディ、ジャックダニエル等）。Medicinal系は「強め」「ややあり」、非Medicinalは「なし」「控えめ」として分類。説明は指定された評価から作成した解釈であり、公式テイスティングノートではありません。</p>
 </main>
 <script>
 'use strict';
@@ -92,7 +94,42 @@ function detailItem(title,description,n){const item=el('div','detail-item'),h=el
 function showDetail(d){const panel=$('detail');panel.replaceChildren();panel.hidden=!d;if(!d)return;const top=el('div','detail-top');const name=el('h2','detail-name',d.name);top.append(name,el('span','badge abv',`${d.abv}%`),el('span','badge '+d.scene,SCENE_TEXT[d.scene]),el('span','badge '+(['some','strong'].includes(d.med)?'med-strong':d.med==='mild'?'med-mild':'med-none'),`Medicinal：${MED_TEXT[d.med]}`));if(d.extra)top.append(el('span','badge extra',d.extra));const content=el('div','detail-content');content.append(detailItem('飲むシーンの判定理由',d.sceneWhy),detailItem('Medicinalの判定理由',d.medWhy),detailItem('ストレート',d.straightWhy,d.straight),detailItem('ロック',d.rocksWhy,d.rocks));panel.append(top,el('p','detail-intro',d.overview),content,el('p','detail-disclaimer','※ 風味の説明・判定理由・飲み方の解説は、指定スコアと分類から作成した参考情報です。'));}
 function render(){const matches=new Set(matching().map(d=>d.id));const items=DATA.filter(d=>selected.has(d.id));updateStars();document.querySelectorAll('.bottle').forEach(b=>{const id=Number(b.dataset.id),on=selected.has(id);b.setAttribute('aria-pressed',String(on));b.querySelector('.outside').hidden=!(on&&!matches.has(id));});const outside=items.filter(d=>!matches.has(d.id)).length;$('status').textContent=`条件該当 ${matches.size} / ${DATA.length} 銘柄　｜　選択中 ${items.length} 銘柄${outside?`（条件外 ${outside}）`:''}`;drawSeries(items);if(!items.length)$('chart-message').textContent=matches.size?'銘柄ボタンを選択するか、フィルターを変更してください。':'該当する銘柄がありません。条件を変更するか、手動で銘柄を選択してください。';showDetail(items.length===1?items[0]:null);}
 $('total-count').textContent=`全${DATA.length}銘柄`;buildGrid();buildFilters();buildBottles();$('abv').addEventListener('input',updateAbv);$('scene').addEventListener('change',applyFilters);$('med').addEventListener('change',applyFilters);$('reset').addEventListener('click',reset);$('clear').addEventListener('click',()=>{selected.clear();render();});$('select-matches').addEventListener('click',applyFilters);render();
+
+
+const ALLOWED_PROFILES=['1941-01-02','1980-01-02','2002-11-22'];
+let activeProfile=null,personalScores={};
+function profileKey(profile){return 'whisky-radar.personal-scores.v2.'+profile;}
+function birthDateMatches(value){return ALLOWED_PROFILES.includes(value);}
+function readPersonalScores(profile){
+ try{const raw=JSON.parse(localStorage.getItem(profileKey(profile))||'{}'),clean={};
+ if(raw&&typeof raw==='object'&&!Array.isArray(raw))DATA.forEach(d=>{const n=raw[d.name];if(Number.isInteger(n)&&n>=0&&n<=100)clean[d.name]=n;});return {scores:clean,ok:true};
+ }catch{return {scores:{},ok:false};}
+}
+function savePersonalScore(name,value){
+ if(!activeProfile)return false;const next={...personalScores};
+ if(value==='')delete next[name];else{if(!/^\d+$/.test(value))return false;const n=Number(value);if(!Number.isInteger(n)||n<0||n>100)return false;next[name]=n;}
+ try{localStorage.setItem(profileKey(activeProfile),JSON.stringify(next));personalScores=next;return true;}catch{return false;}
+}
+function buildPersonalScores(){
+ $('score-list').replaceChildren();
+ DATA.forEach(d=>{const row=el('div','score-row'),label=el('label','',d.name),input=el('input');input.id='personal-score-'+d.id;label.htmlFor=input.id;
+ input.type='number';input.min='0';input.max='100';input.step='1';input.inputMode='numeric';input.placeholder='未評価';input.setAttribute('aria-label',d.name+'の点数（100点満点）');input.value=String(personalScores[d.name]??'');
+ input.addEventListener('input',()=>{const valid=!input.validity.badInput&&(input.value===''||(/^\d+$/.test(input.value)&&Number(input.value)<=100));input.setAttribute('aria-invalid',String(!valid));if(!valid){$('score-status').textContent='0〜100の整数を入力してください。直前に保存した点数を維持しています。';return;}
+ const ok=savePersonalScore(d.name,input.value);$('score-status').textContent=ok?d.name+'の点数を保存しました。':'保存できません。ブラウザーの保存設定や空き容量を確認してください。';});row.append(label,input);$('score-list').append(row);});
+}
+function openProfile(profile){if(!birthDateMatches(profile))return false;activeProfile=profile;const saved=readPersonalScores(profile);personalScores=saved.scores;buildPersonalScores();
+ $('profile-label').textContent='プロフィール：'+profile.replace(/-/g,' / ');$('score-status').textContent=saved.ok?'点数は入力すると自動で保存されます。':'点数を読み込めませんでした。保存設定を確認してください。';reset();return true;}
+function populateSelect(id,values,suffix){const select=$(id);const empty=el('option','','選択');empty.value='';select.append(empty);values.forEach(n=>{const option=el('option','',n+suffix);option.value=String(n);select.append(option);});}
+populateSelect('birth-year',[1941,...Array.from({length:61},(_,i)=>1950+i)],'年');
+populateSelect('birth-month',Array.from({length:12},(_,i)=>i+1),'月');
+function updateDays(){const old=$('birth-day').value;$('birth-day').replaceChildren();const y=Number($('birth-year').value),m=Number($('birth-month').value);const count=y&&m?new Date(y,m,0).getDate():31;populateSelect('birth-day',Array.from({length:count},(_,i)=>i+1),'日');if(Number(old)<=count)$('birth-day').value=old;}
+$('birth-year').addEventListener('change',updateDays);$('birth-month').addEventListener('change',updateDays);updateDays();
+$('entry-form').addEventListener('submit',event=>{event.preventDefault();const profile=$('birth-year').value+'-'+$('birth-month').value.padStart(2,'0')+'-'+$('birth-day').value.padStart(2,'0');
+ if(!openProfile(profile)){$('entry-error').hidden=false;return;}$('entry-error').hidden=true;$('entry-screen').hidden=true;$('comparison-app').hidden=false;const heading=document.querySelector('main h1');heading.tabIndex=-1;heading.focus();});
+$('switch-profile').addEventListener('click',()=>{activeProfile=null;personalScores={};$('score-list').replaceChildren();$('profile-label').textContent='';$('score-status').textContent='';$('comparison-app').hidden=true;$('entry-screen').hidden=false;$('entry-form').reset();updateDays();$('entry-error').hidden=true;$('birth-year').focus();});
+$('birth-year').focus();
 </script>
 </body>
 </html>
+
 
