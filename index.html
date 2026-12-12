@@ -120,7 +120,7 @@ function buildPersonalScores(){
 function openProfile(profile){if(!birthDateMatches(profile))return false;activeProfile=profile;const saved=readPersonalScores(profile);personalScores=saved.scores;buildPersonalScores();
  $('profile-label').textContent='プロフィール：'+profile.replace(/-/g,' / ');$('score-status').textContent=saved.ok?'点数は入力すると自動で保存されます。':'点数を読み込めませんでした。保存設定を確認してください。';reset();return true;}
 function populateSelect(id,values,suffix){const select=$(id);const empty=el('option','','選択');empty.value='';select.append(empty);values.forEach(n=>{const option=el('option','',n+suffix);option.value=String(n);select.append(option);});}
-populateSelect('birth-year',[1941,...Array.from({length:61},(_,i)=>1950+i)],'年');
+populateSelect('birth-year',Array.from({length:81},(_,i)=>1940+i),'年');
 populateSelect('birth-month',Array.from({length:12},(_,i)=>i+1),'月');
 function updateDays(){const old=$('birth-day').value;$('birth-day').replaceChildren();const y=Number($('birth-year').value),m=Number($('birth-month').value);const count=y&&m?new Date(y,m,0).getDate():31;populateSelect('birth-day',Array.from({length:count},(_,i)=>i+1),'日');if(Number(old)<=count)$('birth-day').value=old;}
 $('birth-year').addEventListener('change',updateDays);$('birth-month').addEventListener('change',updateDays);updateDays();
@@ -131,5 +131,6 @@ $('birth-year').focus();
 </script>
 </body>
 </html>
+
 
 
