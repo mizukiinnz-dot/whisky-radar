@@ -12,13 +12,29 @@
 @media(max-width:650px){main{padding:12px}header{align-items:start}.count-badge{font-size:11px;padding:5px 8px}.panel{padding:12px}.filter-top{grid-template-columns:1fr 1fr;gap:9px}.filter-top .field:first-child{grid-column:1/-1}.star-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.layout{grid-template-columns:1fr;gap:10px;margin-top:10px}.chart-panel{position:static}.bottle-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bottle{min-height:41px}.detail-content{grid-template-columns:1fr}.detail-panel{margin-top:10px}.axis-label{font-size:16px}}
 @media(max-width:350px){.bottle-grid{grid-template-columns:1fr}.star-button{font-size:22px}.detail-name{font-size:16px}}
 
-+[hidden]{display:none!important}.entry-screen{min-height:100vh;display:grid;place-items:center;padding:20px}.entry-card{width:100%;max-width:420px}.entry-card h1{font-size:23px;margin-bottom:12px}.entry-card input{width:100%;padding:12px;margin:8px 0 14px;border:1px solid var(--border);border-radius:7px}.entry-card button{padding:10px 20px}.personal-ratings{margin-top:14px}.score-list{display:grid;gap:10px;margin-top:12px}.score-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.score-row select{padding:8px;border:1px solid var(--border);border-radius:7px;min-width:110px}.score-row label{font-weight:650}.save-note{font-size:13px;color:var(--muted)}
-+.birth-fields{display:flex;gap:10px;border:0;padding:0;margin:14px 0}.birth-fields label{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}.birth-fields select,.score-row input{font:inherit;padding:10px;border:1px solid var(--border);border-radius:7px;width:100%;min-width:0}.score-row input{width:110px;margin:0}.birth-fields legend{margin-bottom:8px}</style>
+[hidden]{display:none!important}.entry-screen{min-height:100vh;display:grid;place-items:center;padding:20px}.entry-card{width:100%;max-width:420px}.entry-card h1{font-size:23px;margin-bottom:12px}.entry-card input{width:100%;padding:12px;margin:8px 0 14px;border:1px solid var(--border);border-radius:7px}.entry-card button{padding:10px 20px}.personal-ratings{margin-top:14px}.score-list{display:grid;gap:10px;margin-top:12px}.score-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.score-row select{padding:8px;border:1px solid var(--border);border-radius:7px;min-width:110px}.score-row label{font-weight:650}.save-note{font-size:13px;color:var(--muted)}
+.birth-fields{display:flex;gap:10px;border:0;padding:0;margin:14px 0}.birth-fields label{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}.birth-fields select,.score-row input{font:inherit;padding:10px;border:1px solid var(--border);border-radius:7px;width:100%;min-width:0}.score-row input{width:110px;margin:0}.birth-fields legend{margin-bottom:8px}main > .panel{margin-top:14px}.chart-wrap{max-width:680px}@media(max-width:900px){.chart-panel{position:static}}.chart-body{display:grid;grid-template-columns:minmax(0,680px) minmax(230px,1fr);gap:16px;align-items:center}.chart-body .chart-wrap{width:100%;margin:0;min-width:0}.axis-values{display:grid;gap:12px;min-width:0;max-height:500px;overflow:auto}.axis-card{padding:12px;border-left:4px solid var(--series);background:var(--soft);border-radius:7px}.axis-card h3{font-size:14px;margin:0 0 8px;overflow-wrap:anywhere}.axis-card p{margin:4px 0;font-size:14px;overflow-wrap:anywhere}@media(max-width:650px){.chart-body{grid-template-columns:1fr;gap:4px}.axis-values{max-height:none}}
+.detail-intro{white-space:pre-line}.entry-submit{width:100%;min-height:48px;font-size:16px;font-weight:750;transition:background-color .15s,box-shadow .15s}.entry-submit:disabled{background:#e5eaf0;color:#647185;border-color:#d3dce6;cursor:default}.entry-submit:not(:disabled){background:#2757a5;color:white;border-color:#2757a5;box-shadow:0 3px 9px #2757a533}.entry-submit:not(:disabled):hover{background:#1c4486}
+</style>
 </head>
 <body>
-<section class="entry-screen" id="entry-screen" role="dialog" aria-modal="true" aria-labelledby="entry-heading"><form class="panel entry-card" id="entry-form"><h1 id="entry-heading">生年月日を入力</h1><p>生年月日を確認して比較画面を開きます。</p><fieldset class="birth-fields"><legend>生年月日</legend><label>年<select id="birth-year" required aria-describedby="entry-error"></select></label><label>月<select id="birth-month" required aria-describedby="entry-error"></select></label><label>日<select id="birth-day" required aria-describedby="entry-error"></select></label></fieldset><p id="entry-error" class="error" role="alert" hidden>生年月日が一致しません。</p><button class="small-btn" type="submit">比較画面を開く</button><p class="save-note">選んだ生年月日でプロフィールを切り替えます。外部への送信はありません。</p></form></section><noscript>このサイトを利用するにはJavaScriptを有効にしてください。</noscript><main id="comparison-app" hidden>
+<section class="entry-screen" id="entry-screen" role="dialog" aria-modal="true" aria-labelledby="entry-heading"><form class="panel entry-card" id="entry-form"><h1 id="entry-heading">生年月日を入力</h1><p>生年月日を確認して比較画面を開きます。</p><fieldset class="birth-fields"><legend>生年月日</legend><label>年<select id="birth-year" required aria-describedby="entry-error"></select></label><label>月<select id="birth-month" required aria-describedby="entry-error"></select></label><label>日<select id="birth-day" required aria-describedby="entry-error"></select></label></fieldset><p id="entry-error" class="error" role="alert" hidden>生年月日が一致しません。</p><button id="entry-submit" class="small-btn entry-submit" type="submit" disabled>比較画面を開く</button><p class="save-note">選んだ生年月日でプロフィールを切り替えます。外部への送信はありません。</p></form></section><noscript>このサイトを利用するにはJavaScriptを有効にしてください。</noscript><main id="comparison-app" hidden>
 <header><div><div class="kicker">FLAVOR PROFILE / 5 AXES</div><h1>ウイスキー比較</h1><p>銘柄を選んで、風味・ボディ・飲み方を比較</p></div><span class="count-badge" id="total-count"></span></header>
-<section class="panel" aria-labelledby="filter-heading">
+<section class="panel" aria-labelledby="bottles-heading">
+<div class="section-head"><h2 id="bottles-heading">銘柄選択</h2><div class="actions"><button type="button" id="select-matches" class="small-btn">該当銘柄を選択</button></div></div>
+<p class="selection-status" id="status" role="status" aria-live="polite"></p>
+<div class="bottle-grid" id="bottles"></div>
+<p class="filter-note">グレーの銘柄もクリックで追加できます。色付きの銘柄を再クリックすると解除します。</p>
+</section>
+<section class="panel chart-panel" aria-labelledby="chart-heading">
+<div class="section-head"><h2 id="chart-heading">レーダーチャート</h2><div class="actions"><button class="small-btn" type="button" id="clear">選択を全解除</button></div></div>
+<p class="chart-caption">中心 = 0 ／ 外周 = ★5</p>
+<div class="chart-body"><div class="chart-wrap"><svg id="radar" viewBox="0 0 620 420" role="img" aria-label="レーダーチャート、銘柄未選択"><title>レーダーチャート</title><g id="grid"></g><g id="series"></g><g id="labels"></g></svg></div><div id="axis-values" class="axis-values" aria-label="選択銘柄の5軸スコア"></div></div>
+<p class="chart-empty" id="chart-message">銘柄ボタンを選択するか、フィルターを変更してください。</p>
+<div class="chart-legend" id="legend" aria-label="選択銘柄の凡例"></div>
+</section>
+<section class="panel detail-panel" id="detail" aria-label="選択銘柄の詳細" hidden></section>
+<section class="panel personal-ratings" aria-labelledby="personal-heading"><h2 id="personal-heading">自分の評価</h2><p class="save-note">各銘柄を0〜100点の整数で評価できます。点数は誕生日ごとに分けて、このブラウザーに保存されます。空欄にすると未評価に戻ります。別の端末との同期はありません。ブラウザーのデータを削除すると消えます。</p><div id="score-list" class="score-list"></div><p id="score-status" class="save-note" role="status" aria-live="polite"></p></section><section class="panel" aria-labelledby="filter-heading">
 <div class="section-head"><h2 id="filter-heading">フィルター</h2><div class="actions"><button type="button" id="reset" class="small-btn">初期状態に戻す</button></div></div>
 <div class="filter-top">
 <label class="field" for="abv">アルコール度数下限<div class="abv-wrap"><input type="number" id="abv" min="0" max="100" step="any" value="40" inputmode="decimal" aria-describedby="abv-error"><span>% 以上</span></div><span id="abv-error" class="error" hidden>0〜100の数値を入力してください。</span></label>
@@ -28,29 +44,14 @@
 <div id="star-filters" class="star-filters"></div>
 <p class="filter-note">星は「★N以上」で絞り込み、同じ星を再クリックすると解除。条件変更時に該当銘柄を自動選択します。</p>
 </section>
-<div class="layout">
-<section class="panel chart-panel" aria-labelledby="chart-heading">
-<div class="section-head"><h2 id="chart-heading">5軸レーダーチャート</h2><div class="actions"><button class="small-btn" type="button" id="clear">選択を全解除</button></div></div>
-<p class="chart-caption">中心 = 0 ／ 外周 = ★5</p>
-<div class="chart-wrap"><svg id="radar" viewBox="0 0 620 420" role="img" aria-label="5軸レーダーチャート、銘柄未選択"><title>5軸レーダーチャート</title><g id="grid"></g><g id="series"></g><g id="labels"></g></svg></div>
-<p class="chart-empty" id="chart-message">銘柄ボタンを選択するか、フィルターを変更してください。</p>
-<div class="chart-legend" id="legend" aria-label="選択銘柄の凡例"></div>
-</section>
-<section class="panel" aria-labelledby="bottles-heading">
-<div class="section-head"><h2 id="bottles-heading">銘柄選択</h2><div class="actions"><button type="button" id="select-matches" class="small-btn">該当銘柄を選択</button></div></div>
-<p class="selection-status" id="status" role="status" aria-live="polite"></p>
-<div class="bottle-grid" id="bottles"></div>
-<p class="filter-note">グレーの銘柄もクリックで追加できます。色付きの銘柄を再クリックすると解除します。</p>
-</section>
-</div>
-<section class="panel detail-panel" id="detail" aria-label="選択銘柄の詳細" hidden></section>
-<section class="panel personal-ratings" aria-labelledby="personal-heading"><h2 id="personal-heading">自分の点数</h2><p id="profile-label" class="save-note"></p><button id="switch-profile" class="small-btn" type="button">プロフィールを切り替える</button><p class="save-note">各銘柄を0〜100点の整数で評価できます。点数は誕生日ごとに分けて、このブラウザーに保存されます。空欄にすると未評価に戻ります。別の端末との同期はありません。ブラウザーのデータを削除すると消えます。</p><div id="score-list" class="score-list"></div><p id="score-status" class="save-note" role="status" aria-live="polite"></p></section><p class="footnote">評価は依頼者提供の比較用の主観的スコアであり、客観的な品質順位ではありません。銘柄名・度数は提供データのまま掲載しています。具体的な製品・エディションは未特定のため、同じブランドでも製品によって度数・風味が異なる場合があります（特にブルックラディ、ジャックダニエル等）。Medicinal系は「強め」「ややあり」、非Medicinalは「なし」「控えめ」として分類。説明は指定された評価から作成した解釈であり、公式テイスティングノートではありません。</p>
-</main>
+<p class="footnote">既存7銘柄の評価は依頼者提供の主観的スコアです。サントリー角瓶の5軸・分類・おすすめ度も依頼者指定の比較用評価であり、客観的な品質順位ではありません。銘柄名・度数は提供データのまま掲載しています。具体的な製品・エディションは未特定のため、同じブランドでも製品によって度数・風味が異なる場合があります（特にブルックラディ、ジャックダニエル等）。Medicinal系は「強め」「ややあり」、非Medicinalは「なし」「控えめ」として分類。説明は指定された評価から作成した解釈であり、公式テイスティングノートではありません。</p>
+<p class="footnote">角瓶の度数・製品特徴の出典：<a href="https://www.suntory.co.jp/whisky/kakubin/product/kaku.html" target="_blank" rel="noopener noreferrer">サントリー公式・角瓶</a>。5軸や個人の点数はメーカー公式の評価ではありません。</p></main>
 <script>
 'use strict';
 const AXES=['スモーキー','スイート','フルーティー＆フローラル','ウッディ＆スパイシー','ボディ'];
 // [名称, ABV, 5軸, シーン, Medicinal区分, ストレート, ロック, 色, 概要, シーン理由, Medicinal理由, ストレート解説, ロック解説, 補足]
 const RAW=[
+["サントリー角瓶",40,[1,4,3,2,3],"meal","none",3,4,"#946b08","ブレンデッドウイスキー（日本／700ml）。山崎・白州蒸溜所のバーボン樽原酒をバランスよく配合した定番の1本。\n甘やかなバニラ香とまろやかなコク、ドライでスッキリとしたキレのある後味が特徴。\nおやじの愛飲ウィスキー。","アルコール度数40%・ボディ（★3）で重すぎず、甘やかなバニラ香とドライでスッキリしたキレがあり、食事と合わせやすいため。","ピート・薬品・ヨード系のニュアンスはありません。","バニラや樽の穏やかな甘みを素直に味わえる。","冷やしても甘みとキレのバランスが崩れにくく、落ち着いて楽しめる。"],
 ['アバフェルディ',40,[1,5,3,2,3],'meal','none',4,3,'#8b650f','甘みが中心で、樽・スパイス感が控えめな中程度のボディ。','煙や樽の主張が弱く、甘みを軸に食事と合わせられる。','薬品・ヨード感はなしと評価。','柔らかな甘みを味わう飲み方。','氷による希釈で風味が軽くなりやすい。'],
 ['イチローズモルト黒ラベル',48,[3,3,4,4,4],'meal','mild',5,5,'#5d419d','適度な煙と華やかさ、樽・スパイス感が調和した厚みのあるタイプ。','煙と甘みが突出せず、食事の風味を受け止める構成。','煙は中程度だが、薬品感より甘み・スパイスを重視した指定。','複数の風味のバランスを直接楽しめる。','48%の度数を氷で調整しながら楽しみやすい。'],
 ['タリスカー',45.8,[4,3,2,5,4],'meal','mild',4,4,'#1b6b81','強めの煙と際立つ樽・スパイス感が特徴のしっかりしたタイプ。','スパイス感を軸に、風味の強い料理と合わせる想定。','煙は強いが、薬品感は控えめで甘み・スパイス系の指定。','煙とスパイスの輪郭を楽しめる。','刺激を抑えながら力強い風味を楽しめる。'],
@@ -85,9 +86,10 @@ function applyFilters(){selected=new Set(matching().map(d=>d.id));render();}
 function updateAbv(){const input=$('abv');const n=input.value===''?0:Number(input.value);const valid=!input.validity.badInput&&Number.isFinite(n)&&n>=0&&n<=100;$('abv-error').hidden=valid;input.setAttribute('aria-invalid',String(!valid));if(!valid)return;if(n!==abvMinimum){abvMinimum=n;applyFilters();}}
 function reset(){thresholds=[0,0,0,0,0];abvMinimum=40;$('abv').value='40';$('abv').setAttribute('aria-invalid','false');$('abv-error').hidden=true;$('scene').value='all';$('med').value='all';selected.clear();render();}
 function updateStars(){document.querySelectorAll('.star-button').forEach(b=>{const i=Number(b.dataset.axis),n=Number(b.dataset.value);const filled=n<=thresholds[i];b.classList.toggle('filled',filled);b.textContent=filled?'★':'☆';b.setAttribute('aria-pressed',String(n===thresholds[i]));});thresholds.forEach((n,i)=>{$(`threshold-${i}`).textContent=n?`★${n}以上`:'未指定';});}
-function drawSeries(items){const g=$('series'),legend=$('legend');g.replaceChildren();legend.replaceChildren();const alpha=items.length===1?.20:items.length<=4?.10:items.length<=10?.035:0;
+function drawAxisValues(items){const box=$('axis-values');box.replaceChildren();items.forEach(d=>{const card=el('section','axis-card');card.style.setProperty('--series',d.color);card.append(el('h3','',d.name));[4,0,1,2,3].forEach(i=>card.append(el('p','',AXES[i]+'：'+d.scores[i])));box.append(card);});}
+function drawSeries(items){drawAxisValues(items);const g=$('series'),legend=$('legend');g.replaceChildren();legend.replaceChildren();const alpha=items.length===1?.20:items.length<=4?.10:items.length<=10?.035:0;
  items.forEach(d=>{const poly=svg('polygon',{points:coords(d.scores),stroke:d.color,fill:d.color,'fill-opacity':alpha,class:'data-poly','stroke-opacity':items.length>12?.85:1});poly.append(svg('title',{},`${d.name}：${AXES.map((a,i)=>a+' ★'+d.scores[i]).join('、')}`));g.append(poly);if(items.length<=8)d.scores.forEach((n,i)=>{const [x,y]=pt(i,n);g.append(svg('circle',{cx:x,cy:y,r:3.2,fill:d.color,class:'data-point'}));});const l=el('span','legend-item');l.style.setProperty('--series',d.color);l.append(el('span','dot'),el('span','',d.name));legend.append(l);});
- $('radar').setAttribute('aria-label',items.length?`5軸レーダーチャート。${items.map(d=>d.name+'：'+d.scores.map((n,i)=>AXES[i]+' '+n).join('、')).join('。')}`:'5軸レーダーチャート、銘柄未選択');$('chart-message').hidden=items.length>0;
+ $('radar').setAttribute('aria-label',items.length?`レーダーチャート。${items.map(d=>d.name+'：'+d.scores.map((n,i)=>AXES[i]+' '+n).join('、')).join('。')}`:'レーダーチャート、銘柄未選択');$('chart-message').hidden=items.length>0;
 }
 function rating(n){const s=el('span','rating-stars');s.setAttribute('aria-label',`5段階中${n}`);s.append(document.createTextNode('★'.repeat(n)));s.append(el('span','off','☆'.repeat(5-n)));return s;}
 function detailItem(title,description,n){const item=el('div','detail-item'),h=el('h3','',title);if(n){h.append(document.createTextNode('　'),rating(n));}item.append(h,el('p','',description));return item;}
@@ -96,7 +98,8 @@ function render(){const matches=new Set(matching().map(d=>d.id));const items=DAT
 $('total-count').textContent=`全${DATA.length}銘柄`;buildGrid();buildFilters();buildBottles();$('abv').addEventListener('input',updateAbv);$('scene').addEventListener('change',applyFilters);$('med').addEventListener('change',applyFilters);$('reset').addEventListener('click',reset);$('clear').addEventListener('click',()=>{selected.clear();render();});$('select-matches').addEventListener('click',applyFilters);render();
 
 
-const ALLOWED_PROFILES=['1941-01-02','1980-01-02','2002-11-22'];
+const PROFILE_NAMES={'1941-01-02':'崇','1980-01-02':'みずき','2002-11-22':'みかる','1974-01-17':'ふぶき'};
+const ALLOWED_PROFILES=Object.keys(PROFILE_NAMES);
 let activeProfile=null,personalScores={};
 function profileKey(profile){return 'whisky-radar.personal-scores.v2.'+profile;}
 function birthDateMatches(value){return ALLOWED_PROFILES.includes(value);}
@@ -118,19 +121,20 @@ function buildPersonalScores(){
  const ok=savePersonalScore(d.name,input.value);$('score-status').textContent=ok?d.name+'の点数を保存しました。':'保存できません。ブラウザーの保存設定や空き容量を確認してください。';});row.append(label,input);$('score-list').append(row);});
 }
 function openProfile(profile){if(!birthDateMatches(profile))return false;activeProfile=profile;const saved=readPersonalScores(profile);personalScores=saved.scores;buildPersonalScores();
- $('profile-label').textContent='プロフィール：'+profile.replace(/-/g,' / ');$('score-status').textContent=saved.ok?'点数は入力すると自動で保存されます。':'点数を読み込めませんでした。保存設定を確認してください。';reset();return true;}
+ $('personal-heading').textContent=PROFILE_NAMES[profile]+' の 評価';$('score-status').textContent=saved.ok?'点数は入力すると自動で保存されます。':'点数を読み込めませんでした。保存設定を確認してください。';reset();return true;}
 function populateSelect(id,values,suffix){const select=$(id);const empty=el('option','','選択');empty.value='';select.append(empty);values.forEach(n=>{const option=el('option','',n+suffix);option.value=String(n);select.append(option);});}
 populateSelect('birth-year',Array.from({length:81},(_,i)=>1940+i),'年');
 populateSelect('birth-month',Array.from({length:12},(_,i)=>i+1),'月');
 function updateDays(){const old=$('birth-day').value;$('birth-day').replaceChildren();const y=Number($('birth-year').value),m=Number($('birth-month').value);const count=y&&m?new Date(y,m,0).getDate():31;populateSelect('birth-day',Array.from({length:count},(_,i)=>i+1),'日');if(Number(old)<=count)$('birth-day').value=old;}
-$('birth-year').addEventListener('change',updateDays);$('birth-month').addEventListener('change',updateDays);updateDays();
+function updateEntryButton(){const complete=['birth-year','birth-month','birth-day'].every(id=>$(id).value!=='');$('entry-submit').disabled=!complete;$('entry-error').hidden=true;}
+$('birth-year').addEventListener('change',()=>{updateDays();updateEntryButton();});$('birth-month').addEventListener('change',()=>{updateDays();updateEntryButton();});$('birth-day').addEventListener('change',updateEntryButton);updateDays();updateEntryButton();
 $('entry-form').addEventListener('submit',event=>{event.preventDefault();const profile=$('birth-year').value+'-'+$('birth-month').value.padStart(2,'0')+'-'+$('birth-day').value.padStart(2,'0');
  if(!openProfile(profile)){$('entry-error').hidden=false;return;}$('entry-error').hidden=true;$('entry-screen').hidden=true;$('comparison-app').hidden=false;const heading=document.querySelector('main h1');heading.tabIndex=-1;heading.focus();});
-$('switch-profile').addEventListener('click',()=>{activeProfile=null;personalScores={};$('score-list').replaceChildren();$('profile-label').textContent='';$('score-status').textContent='';$('comparison-app').hidden=true;$('entry-screen').hidden=false;$('entry-form').reset();updateDays();$('entry-error').hidden=true;$('birth-year').focus();});
 $('birth-year').focus();
 </script>
 </body>
 </html>
+
 
 
 
