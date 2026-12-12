@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="7銘柄のウイスキーを5軸の風味と度数、飲むシーンで比較できる無料のレーダーチャート。ログイン不要。">
+<title>ウイスキー比較レーダーチャート</title>
+<style>
+:root{color-scheme:light;--bg:#f4f6f9;--card:#fff;--ink:#19263a;--muted:#5d6b7d;--border:#dce3eb;--accent:#2757a5;--soft:#eef3f9;--gold:#9a6100;--shadow:0 2px 10px #20354b09}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e0a126;outline-offset:3px}main{max-width:1320px;margin:auto;padding:20px 24px 28px}header{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:14px}h1{font-size:clamp(21px,3vw,29px);line-height:1.3;margin:0;letter-spacing:.015em}header p{margin:5px 0 0;color:var(--muted);font-size:13px}.kicker{font-size:10px;letter-spacing:.15em;font-weight:800;color:var(--accent);margin-bottom:4px}.count-badge{background:#e8eef8;color:#254b85;padding:6px 12px;border-radius:20px;font-weight:700;white-space:nowrap}.panel{background:var(--card);border:1px solid var(--border);border-radius:13px;box-shadow:var(--shadow);padding:15px 17px;min-width:0}.section-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}h2{font-size:16px;line-height:1.4;margin:0}.actions{display:flex;gap:7px;flex-wrap:wrap}.small-btn{color:#345475;background:#fff;border:1px solid #cbd6e3;border-radius:7px;padding:5px 10px;font-size:12px;font-weight:650}.small-btn:hover{background:var(--soft)}.filter-top{display:grid;grid-template-columns:minmax(135px,.7fr) repeat(2,minmax(155px,1fr));gap:12px;margin-bottom:13px}.field{display:flex;flex-direction:column;gap:5px;min-width:0;font-weight:650;font-size:12px}.field input,.field select{width:100%;height:36px;border:1px solid #cbd5e1;border-radius:7px;background:#fff;color:var(--ink);padding:6px 9px;font-size:14px}.abv-wrap{display:flex;align-items:center;gap:7px}.abv-wrap input{max-width:105px}.abv-wrap span{white-space:nowrap;color:var(--muted)}.star-filters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;border-top:1px solid #e9edf2;padding-top:12px}.star-group{min-width:0}.star-label{font-size:12px;font-weight:700;min-height:19px;display:block}.star-row{display:flex;gap:2px;align-items:center}.star-button{background:transparent;color:#9ca8b5;border:1px solid transparent;border-radius:5px;padding:0;min-width:0;width:30px;height:33px;font-size:25px;line-height:1;flex-shrink:1}.star-button:hover{background:#fff4dd;color:#a86a00}.star-button.filled{color:var(--gold)}.star-button[aria-pressed=true]{background:#fff1d4;border-color:#d9a54b}.threshold{font-size:11px;color:var(--muted);margin-top:1px;display:block}.filter-note{font-size:11px;color:var(--muted);margin:9px 0 0}.error{color:#a62222;font-size:12px;margin:4px 0 0}.layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;margin-top:14px;align-items:start}.chart-panel{padding-bottom:12px}.chart-caption{color:var(--muted);font-size:12px;margin:0}.chart-wrap{max-width:680px;margin:auto}#radar{display:block;width:100%;height:auto;overflow:visible}.grid-line{fill:none;stroke:#d6dfe9;stroke-width:1}.grid-line.outer{stroke:#a9b8c9;stroke-width:1.4}.axis-line{stroke:#d6dfe9;stroke-width:1}.axis-label{font-size:15px;font-weight:700;fill:#33445a}.grid-number{font-size:10px;fill:#6d7c8c;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}.data-poly{stroke-width:2.1;stroke-linejoin:round;vector-effect:non-scaling-stroke}.data-point{stroke:#fff;stroke-width:1;vector-effect:non-scaling-stroke}.chart-empty{text-align:center;color:var(--muted);font-size:12px;margin:-2px 0 3px;min-height:19px}.chart-legend{display:flex;gap:6px 10px;flex-wrap:wrap;justify-content:center;margin-top:7px}.legend-item{display:inline-flex;gap:5px;align-items:center;font-size:11px;color:#354359;max-width:100%}.dot{width:9px;height:9px;border-radius:50%;flex:none;background:var(--series)}.selection-status{color:var(--muted);font-size:12px;margin:0 0 10px}.bottle-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.bottle{display:flex;align-items:center;text-align:left;gap:7px;min-height:40px;padding:7px 8px;background:#f0f2f5;border:1px solid #dfe4ea;border-radius:7px;color:#647185;line-height:1.35;font-size:12px;min-width:0}.bottle:hover{border-color:#8796a8;background:#e7ebf0}.bottle .swatch{height:9px;width:9px;border-radius:50%;flex:none;background:#b3bcc7}.bottle .bottle-name{overflow-wrap:anywhere;flex:1}.bottle .mini-abv{font-size:10px;white-space:nowrap;opacity:.87}.bottle[aria-pressed=true]{color:#fff;background:var(--series);border-color:var(--series);font-weight:750;box-shadow:0 1px 4px #10182819}.bottle[aria-pressed=true] .swatch{background:#fff}.bottle[aria-pressed=true]:hover{filter:brightness(1.08)}.bottle .outside{font-size:9px;white-space:nowrap;border:1px solid #ffffff9e;border-radius:4px;padding:1px 3px}.bottle .outside[hidden]{display:none}.detail-panel{margin-top:14px}.detail-panel[hidden]{display:none}.detail-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:10px}.detail-name{font-size:19px;margin-right:4px;overflow-wrap:anywhere}.badge{font-size:11px;font-weight:750;border-radius:6px;padding:4px 8px;display:inline-block}.badge.abv{color:#184e92;background:#e0edff}.badge.meal{color:#12604c;background:#def4eb}.badge.after{color:#895107;background:#fff0d5}.badge.med-strong{color:#8c2850;background:#fae4ee}.badge.med-mild{color:#73530a;background:#fff1cd}.badge.med-none{color:#47566a;background:#e9edf3}.badge.extra{color:#47566a;background:#f0f3f7}.detail-intro{margin:0 0 12px;font-size:14px}.detail-content{display:grid;grid-template-columns:1fr 1fr;gap:10px}.detail-item{background:#f8fafc;border:1px solid #e7edf3;border-radius:9px;padding:11px 12px}.detail-item h3{font-size:13px;margin:0 0 4px}.detail-item p{font-size:13px;margin:0;color:#415167}.rating-stars{letter-spacing:1px;color:var(--gold);font-size:15px;white-space:nowrap}.rating-stars .off{color:#aab4c0}.detail-disclaimer{margin:10px 0 0;color:var(--muted);font-size:11px}.footnote{font-size:11px;color:var(--muted);margin:12px 1px 0}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:900px){main{padding:15px}.star-filters{grid-template-columns:repeat(3,minmax(0,1fr))}.layout{grid-template-columns:1fr 1fr}.bottle-grid{grid-template-columns:1fr}.bottle{min-height:33px}.chart-panel{position:sticky;top:8px}}
+@media(max-width:650px){main{padding:12px}header{align-items:start}.count-badge{font-size:11px;padding:5px 8px}.panel{padding:12px}.filter-top{grid-template-columns:1fr 1fr;gap:9px}.filter-top .field:first-child{grid-column:1/-1}.star-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.layout{grid-template-columns:1fr;gap:10px;margin-top:10px}.chart-panel{position:static}.bottle-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bottle{min-height:41px}.detail-content{grid-template-columns:1fr}.detail-panel{margin-top:10px}.axis-label{font-size:16px}}
+@media(max-width:350px){.bottle-grid{grid-template-columns:1fr}.star-button{font-size:22px}.detail-name{font-size:16px}}
+</style>
+</head>
+<body>
+<main>
+<header><div><div class="kicker">FLAVOR PROFILE / 5 AXES</div><h1>ウイスキー比較</h1><p>銘柄を選んで、風味・ボディ・飲み方を比較</p></div><span class="count-badge" id="total-count"></span></header>
+<section class="panel" aria-labelledby="filter-heading">
+<div class="section-head"><h2 id="filter-heading">フィルター</h2><div class="actions"><button type="button" id="reset" class="small-btn">初期状態に戻す</button></div></div>
+<div class="filter-top">
+<label class="field" for="abv">アルコール度数下限<div class="abv-wrap"><input type="number" id="abv" min="0" max="100" step="any" value="40" inputmode="decimal" aria-describedby="abv-error"><span>% 以上</span></div><span id="abv-error" class="error" hidden>0〜100の数値を入力してください。</span></label>
+<label class="field" for="scene">飲むシーン<select id="scene"><option value="all">すべて</option><option value="meal">食中向け</option><option value="after">食後向け</option></select></label>
+<label class="field" for="med">Medicinal（薬品・ヨード感）<select id="med"><option value="all">すべて</option><option value="yes">Medicinal系</option><option value="no">非Medicinal</option></select></label>
+</div>
+<div id="star-filters" class="star-filters"></div>
+<p class="filter-note">星は「★N以上」で絞り込み、同じ星を再クリックすると解除。条件変更時に該当銘柄を自動選択します。</p>
+</section>
+<div class="layout">
+<section class="panel chart-panel" aria-labelledby="chart-heading">
+<div class="section-head"><h2 id="chart-heading">5軸レーダーチャート</h2><div class="actions"><button class="small-btn" type="button" id="clear">選択を全解除</button></div></div>
+<p class="chart-caption">中心 = 0 ／ 外周 = ★5</p>
+<div class="chart-wrap"><svg id="radar" viewBox="0 0 620 420" role="img" aria-label="5軸レーダーチャート、銘柄未選択"><title>5軸レーダーチャート</title><g id="grid"></g><g id="series"></g><g id="labels"></g></svg></div>
+<p class="chart-empty" id="chart-message">銘柄ボタンを選択するか、フィルターを変更してください。</p>
+<div class="chart-legend" id="legend" aria-label="選択銘柄の凡例"></div>
+</section>
+<section class="panel" aria-labelledby="bottles-heading">
+<div class="section-head"><h2 id="bottles-heading">銘柄選択</h2><div class="actions"><button type="button" id="select-matches" class="small-btn">該当銘柄を選択</button></div></div>
+<p class="selection-status" id="status" role="status" aria-live="polite"></p>
+<div class="bottle-grid" id="bottles"></div>
+<p class="filter-note">グレーの銘柄もクリックで追加できます。色付きの銘柄を再クリックすると解除します。</p>
+</section>
+</div>
+<section class="panel detail-panel" id="detail" aria-label="選択銘柄の詳細" hidden></section>
+<p class="footnote">評価は依頼者提供の比較用の主観的スコアであり、客観的な品質順位ではありません。銘柄名・度数は提供データのまま掲載しています。具体的な製品・エディションは未特定のため、同じブランドでも製品によって度数・風味が異なる場合があります（特にブルックラディ、ジャックダニエル等）。Medicinal系は「強め」「ややあり」、非Medicinalは「なし」「控えめ」として分類。説明は指定された評価から作成した解釈であり、公式テイスティングノートではありません。</p>
+</main>
+<script>
+'use strict';
+const AXES=['スモーキー','スイート','フルーティー＆フローラル','ウッディ＆スパイシー','ボディ'];
+// [名称, ABV, 5軸, シーン, Medicinal区分, ストレート, ロック, 色, 概要, シーン理由, Medicinal理由, ストレート解説, ロック解説, 補足]
+const RAW=[
+['アバフェルディ',40,[1,5,3,2,3],'meal','none',4,3,'#8b650f','甘みが中心で、樽・スパイス感が控えめな中程度のボディ。','煙や樽の主張が弱く、甘みを軸に食事と合わせられる。','薬品・ヨード感はなしと評価。','柔らかな甘みを味わう飲み方。','氷による希釈で風味が軽くなりやすい。'],
+['イチローズモルト黒ラベル',48,[3,3,4,4,4],'meal','mild',5,5,'#5d419d','適度な煙と華やかさ、樽・スパイス感が調和した厚みのあるタイプ。','煙と甘みが突出せず、食事の風味を受け止める構成。','煙は中程度だが、薬品感より甘み・スパイスを重視した指定。','複数の風味のバランスを直接楽しめる。','48%の度数を氷で調整しながら楽しみやすい。'],
+['タリスカー',45.8,[4,3,2,5,4],'meal','mild',4,4,'#1b6b81','強めの煙と際立つ樽・スパイス感が特徴のしっかりしたタイプ。','スパイス感を軸に、風味の強い料理と合わせる想定。','煙は強いが、薬品感は控えめで甘み・スパイス系の指定。','煙とスパイスの輪郭を楽しめる。','刺激を抑えながら力強い風味を楽しめる。'],
+['ジャックダニエル',45,[1,5,3,5,5],'after','none',4,5,'#734520','豊かな甘みと強い樽・スパイス感、厚いボディのタイプ。','甘みと樽感、重厚さを単独で楽しむ食後向けの構成。','薬品・ヨード感なしの指定。','濃い甘みと樽の風味をそのまま味わえる。','冷却と希釈で濃厚さを調整しやすい。'],
+['ザ・セクストン',40,[1,4,5,3,3],'meal','none',4,3,'#62558a','華やかな果実・花と甘みを中心にした中程度のボディ。','煙が弱く、ボディが重すぎないため食事に合わせやすい。','薬品・ヨード感なしの指定。','果実・花の印象を直接楽しめる。','氷による希釈で華やかさが軽くなりやすい。'],
+['ザ・ネイキッドモルト',40,[1,5,5,3,4],'after','none',4,5,'#8e3462','甘みと果実・花の華やかさがともに強い、やや厚めのタイプ。','甘みと華やかさを食後に楽しむ構成。','薬品・ヨード感なしの指定。','甘みと華やかさをそのまま楽しめる。','氷で豊かな甘みを穏やかにできる。'],
+['ブルックラディ',50,[5,3,2,3,5],'after','strong',5,5,'#3d5469','指定スコアでは煙が非常に強く、ボディも厚い力強いタイプ。','強い煙と厚いボディを食後に単独で楽しむ想定。','指定では薬品・ヨード感が強め。製品の特定や実際の風味の確認は行っていない。','50%の度数と力強い風味を直接味わえる。','氷で度数を調整しつつ、厚みを楽しめる。']
+];
+const DATA=RAW.map((r,i)=>{const [name,abv,scores,scene,med,straight,rocks,color,overview,sceneWhy,medWhy,straightWhy,rocksWhy,extra]=r;return {id:i+1,name,abv,scores,scene,med,straight,rocks,color,overview,sceneWhy,medWhy,straightWhy,rocksWhy,extra:extra||''}});
+const MED_TEXT={none:'なし',mild:'控えめ（甘み・スパイス系）',some:'ややあり',strong:'強め'};
+const SCENE_TEXT={meal:'食中向け',after:'食後向け'};
+const $=id=>document.getElementById(id);
+let thresholds=[0,0,0,0,0],selected=new Set(),abvMinimum=40;
+const svgNS='http://www.w3.org/2000/svg';
+function svg(tag,attrs={},txt){const e=document.createElementNS(svgNS,tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,String(v)));if(txt!==undefined)e.textContent=txt;return e;}
+function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;}
+const CX=310,CY=207,R=150;
+function pt(i,value){const a=-Math.PI/2+i*2*Math.PI/5;return [CX+Math.cos(a)*R*value/5,CY+Math.sin(a)*R*value/5];}
+function coords(values){return values.map((n,i)=>pt(i,n).map(v=>v.toFixed(2)).join(',')).join(' ');}
+function buildGrid(){
+ const grid=$('grid'),labels=$('labels');
+ for(let n=1;n<=5;n++)grid.append(svg('polygon',{points:coords([n,n,n,n,n]),class:'grid-line'+(n===5?' outer':'')}));
+ for(let i=0;i<5;i++){const [x,y]=pt(i,5);grid.append(svg('line',{x1:CX,y1:CY,x2:x,y2:y,class:'axis-line'}));}
+ for(let n=1;n<=5;n++){const [x,y]=pt(0,n);labels.append(svg('text',{x:x+7,y:y+10,class:'grid-number'},n));}
+ const positions=[{x:310,y:27,anchor:'middle',lines:['スモーキー']},{x:470,y:145,anchor:'start',lines:['スイート']},{x:430,y:350,anchor:'middle',lines:['フルーティー＆','フローラル']},{x:190,y:350,anchor:'middle',lines:['ウッディ＆','スパイシー']},{x:150,y:145,anchor:'end',lines:['ボディ']}];
+ positions.forEach(p=>{const t=svg('text',{x:p.x,y:p.y,'text-anchor':p.anchor,class:'axis-label'});p.lines.forEach((s,i)=>t.append(svg('tspan',{x:p.x,dy:i?19:0},s)));labels.append(t);});
+}
+function buildFilters(){AXES.forEach((axis,i)=>{const g=el('div','star-group');g.append(el('span','star-label',axis));const row=el('div','star-row');row.setAttribute('role','group');row.setAttribute('aria-label',axis);for(let n=1;n<=5;n++){const b=el('button','star-button','☆');b.type='button';b.dataset.axis=i;b.dataset.value=n;b.setAttribute('aria-label',`${axis} ★${n}以上`);b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>{thresholds[i]=thresholds[i]===n?0:n;applyFilters();});row.append(b);}g.append(row);const t=el('span','threshold','未指定');t.id=`threshold-${i}`;g.append(t);$('star-filters').append(g);});}
+function buildBottles(){DATA.forEach(d=>{const b=el('button','bottle');b.type='button';b.dataset.id=d.id;b.style.setProperty('--series',d.color);b.setAttribute('aria-pressed','false');b.append(el('span','swatch'),el('span','bottle-name',d.name),el('span','mini-abv',`${d.abv}%`));const outside=el('span','outside','条件外');outside.hidden=true;b.append(outside);b.addEventListener('click',()=>{selected.has(d.id)?selected.delete(d.id):selected.add(d.id);render();});$('bottles').append(b);});}
+function matching(){const scene=$('scene').value,med=$('med').value;return DATA.filter(d=>d.abv>=abvMinimum&&(scene==='all'||scene===d.scene)&&(med==='all'||(med==='yes'?['some','strong'].includes(d.med):['none','mild'].includes(d.med)))&&d.scores.every((v,i)=>v>=thresholds[i]));}
+function applyFilters(){selected=new Set(matching().map(d=>d.id));render();}
+function updateAbv(){const input=$('abv');const n=input.value===''?0:Number(input.value);const valid=!input.validity.badInput&&Number.isFinite(n)&&n>=0&&n<=100;$('abv-error').hidden=valid;input.setAttribute('aria-invalid',String(!valid));if(!valid)return;if(n!==abvMinimum){abvMinimum=n;applyFilters();}}
+function reset(){thresholds=[0,0,0,0,0];abvMinimum=40;$('abv').value='40';$('abv').setAttribute('aria-invalid','false');$('abv-error').hidden=true;$('scene').value='all';$('med').value='all';selected.clear();render();}
+function updateStars(){document.querySelectorAll('.star-button').forEach(b=>{const i=Number(b.dataset.axis),n=Number(b.dataset.value);const filled=n<=thresholds[i];b.classList.toggle('filled',filled);b.textContent=filled?'★':'☆';b.setAttribute('aria-pressed',String(n===thresholds[i]));});thresholds.forEach((n,i)=>{$(`threshold-${i}`).textContent=n?`★${n}以上`:'未指定';});}
+function drawSeries(items){const g=$('series'),legend=$('legend');g.replaceChildren();legend.replaceChildren();const alpha=items.length===1?.20:items.length<=4?.10:items.length<=10?.035:0;
+ items.forEach(d=>{const poly=svg('polygon',{points:coords(d.scores),stroke:d.color,fill:d.color,'fill-opacity':alpha,class:'data-poly','stroke-opacity':items.length>12?.85:1});poly.append(svg('title',{},`${d.name}：${AXES.map((a,i)=>a+' ★'+d.scores[i]).join('、')}`));g.append(poly);if(items.length<=8)d.scores.forEach((n,i)=>{const [x,y]=pt(i,n);g.append(svg('circle',{cx:x,cy:y,r:3.2,fill:d.color,class:'data-point'}));});const l=el('span','legend-item');l.style.setProperty('--series',d.color);l.append(el('span','dot'),el('span','',d.name));legend.append(l);});
+ $('radar').setAttribute('aria-label',items.length?`5軸レーダーチャート。${items.map(d=>d.name+'：'+d.scores.map((n,i)=>AXES[i]+' '+n).join('、')).join('。')}`:'5軸レーダーチャート、銘柄未選択');$('chart-message').hidden=items.length>0;
+}
+function rating(n){const s=el('span','rating-stars');s.setAttribute('aria-label',`5段階中${n}`);s.append(document.createTextNode('★'.repeat(n)));s.append(el('span','off','☆'.repeat(5-n)));return s;}
+function detailItem(title,description,n){const item=el('div','detail-item'),h=el('h3','',title);if(n){h.append(document.createTextNode('　'),rating(n));}item.append(h,el('p','',description));return item;}
+function showDetail(d){const panel=$('detail');panel.replaceChildren();panel.hidden=!d;if(!d)return;const top=el('div','detail-top');const name=el('h2','detail-name',d.name);top.append(name,el('span','badge abv',`${d.abv}%`),el('span','badge '+d.scene,SCENE_TEXT[d.scene]),el('span','badge '+(['some','strong'].includes(d.med)?'med-strong':d.med==='mild'?'med-mild':'med-none'),`Medicinal：${MED_TEXT[d.med]}`));if(d.extra)top.append(el('span','badge extra',d.extra));const content=el('div','detail-content');content.append(detailItem('飲むシーンの判定理由',d.sceneWhy),detailItem('Medicinalの判定理由',d.medWhy),detailItem('ストレート',d.straightWhy,d.straight),detailItem('ロック',d.rocksWhy,d.rocks));panel.append(top,el('p','detail-intro',d.overview),content,el('p','detail-disclaimer','※ 風味の説明・判定理由・飲み方の解説は、指定スコアと分類から作成した参考情報です。'));}
+function render(){const matches=new Set(matching().map(d=>d.id));const items=DATA.filter(d=>selected.has(d.id));updateStars();document.querySelectorAll('.bottle').forEach(b=>{const id=Number(b.dataset.id),on=selected.has(id);b.setAttribute('aria-pressed',String(on));b.querySelector('.outside').hidden=!(on&&!matches.has(id));});const outside=items.filter(d=>!matches.has(d.id)).length;$('status').textContent=`条件該当 ${matches.size} / ${DATA.length} 銘柄　｜　選択中 ${items.length} 銘柄${outside?`（条件外 ${outside}）`:''}`;drawSeries(items);if(!items.length)$('chart-message').textContent=matches.size?'銘柄ボタンを選択するか、フィルターを変更してください。':'該当する銘柄がありません。条件を変更するか、手動で銘柄を選択してください。';showDetail(items.length===1?items[0]:null);}
+$('total-count').textContent=`全${DATA.length}銘柄`;buildGrid();buildFilters();buildBottles();$('abv').addEventListener('input',updateAbv);$('scene').addEventListener('change',applyFilters);$('med').addEventListener('change',applyFilters);$('reset').addEventListener('click',reset);$('clear').addEventListener('click',()=>{selected.clear();render();});$('select-matches').addEventListener('click',applyFilters);render();
+</script>
+</body>
+</html>
+
