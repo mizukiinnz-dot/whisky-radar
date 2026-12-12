@@ -95,7 +95,7 @@ function rating(n){const s=el('span','rating-stars');s.setAttribute('aria-label'
 function detailItem(title,description,n){const item=el('div','detail-item'),h=el('h3','',title);if(n){h.append(document.createTextNode('　'),rating(n));}item.append(h,el('p','',description));return item;}
 function showDetail(d){const panel=$('detail');panel.replaceChildren();panel.hidden=!d;if(!d)return;const top=el('div','detail-top');const name=el('h2','detail-name',d.name);top.append(name,el('span','badge abv',`${d.abv}%`),el('span','badge '+d.scene,SCENE_TEXT[d.scene]),el('span','badge '+(['some','strong'].includes(d.med)?'med-strong':d.med==='mild'?'med-mild':'med-none'),`Medicinal：${MED_TEXT[d.med]}`));if(d.extra)top.append(el('span','badge extra',d.extra));const content=el('div','detail-content');content.append(detailItem('飲むシーンの判定理由',d.sceneWhy),detailItem('Medicinalの判定理由',d.medWhy),detailItem('ストレート',d.straightWhy,d.straight),detailItem('ロック',d.rocksWhy,d.rocks));panel.append(top,el('p','detail-intro',d.overview),content,el('p','detail-disclaimer','※ 風味の説明・判定理由・飲み方の解説は、指定スコアと分類から作成した参考情報です。'));}
 function render(){const matches=new Set(matching().map(d=>d.id));const items=DATA.filter(d=>selected.has(d.id));updateStars();document.querySelectorAll('.bottle').forEach(b=>{const id=Number(b.dataset.id),on=selected.has(id);b.setAttribute('aria-pressed',String(on));b.querySelector('.outside').hidden=!(on&&!matches.has(id));});const outside=items.filter(d=>!matches.has(d.id)).length;$('status').textContent=`条件該当 ${matches.size} / ${DATA.length} 銘柄　｜　選択中 ${items.length} 銘柄${outside?`（条件外 ${outside}）`:''}`;drawSeries(items);if(!items.length)$('chart-message').textContent=matches.size?'銘柄ボタンを選択するか、フィルターを変更してください。':'該当する銘柄がありません。条件を変更するか、手動で銘柄を選択してください。';showDetail(items.length===1?items[0]:null);}
-$('total-count').textContent=`全${DATA.length}銘柄`;buildGrid();buildFilters();buildBottles();$('abv').addEventListener('input',updateAbv);$('scene').addEventListener('change',applyFilters);$('med').addEventListener('change',applyFilters);$('reset').addEventListener('click',reset);$('clear').addEventListener('click',()=>{selected.clear();render();});$('select-matches').addEventListener('click',applyFilters);render();
+$('total-count').textContent=`全${DATA.length}銘柄`;buildGrid();buildFilters();buildBottles();$('abv').addEventListener('input',updateAbv);$('scene').addEventListener('change',applyFilters);$('med').addEventListener('change',applyFilters);$('reset').addEventListener('click',reset);$('clear').addEventListener('click',()=>{selected.clear();render();});render();
 
 
 const PROFILE_NAMES={'1941-01-02':'崇','1980-01-02':'みずき','2002-11-22':'みかる','1974-01-17':'ふぶき'};
@@ -134,6 +134,7 @@ $('birth-year').focus();
 </script>
 </body>
 </html>
+
 
 
 
